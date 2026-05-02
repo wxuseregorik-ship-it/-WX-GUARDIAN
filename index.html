@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WX Guardian</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="no-print">
+        <header>
+            <div class="logo-area">
+                <h1>🛡️ WX GUARDIAN</h1>
+                <span>WX Software</span>
+            </div>
+            <div class="header-links">
+                <a href="#" onclick="showScreen('screen-main')">На главную</a>
+            </div>
+        </header>
+    </div>
+
+    <main>
+        <div id="screen-main" class="screen active">
+            <div class="welcome-text">
+                <h2>Защити свои права</h2>
+                <p>Выбери сферу проблемы для формирования официального документа</p>
+            </div>
+            <div class="grid-categories">
+                <div class="card" onclick="openForm('Уличное освещение')">
+                    <div class="card-icon">💡</div>
+                    <h3>Уличное освещение</h3>
+                    <p>Не горят фонари, мерцание или повреждение опор.</p>
+                    <button class="btn-select">Выбрать</button>
+                </div>
+
+                <div class="card" onclick="openForm('Дороги и дворы')">
+                    <div class="card-icon">🛣️</div>
+                    <h3>Дороги и дворы</h3>
+                    <p>Ямы, отсутствие разметки или проблемы с тротуарами.</p>
+                    <button class="btn-select">Выбрать</button>
+                </div>
+
+                <div class="card" onclick="openForm('Благоустройство')">
+                    <div class="card-icon">🌳</div>
+                    <h3>Благоустройство</h3>
+                    <p>Мусор, сломанные скамейки или детские площадки.</p>
+                    <button class="btn-select">Выбрать</button>
+                </div>
+
+                <div class="card" onclick="openForm('Дом и подъезд')">
+                    <div class="card-icon">🏢</div>
+                    <h3>Дом и подъезд</h3>
+                    <p>Проблемы с лифтом, отоплением или уборкой подъездов.</p>
+                    <button class="btn-select">Выбрать</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-form" class="screen">
+            <button class="btn-secondary no-print" onclick="showScreen('screen-main')">← Назад</button>
+            <h2 id="form-category-title" class="category-header">Категория</h2>
+            <form id="guardian-form" onsubmit="generateDoc(event)">
+                
+                <div class="section-box">
+                    <h3>1. Куда обращаемся</h3>
+                    <label>Адресат (Организация или должностное лицо)</label>
+                    <input type="text" id="doc-to" placeholder="Например: Директору РУП ЖКХ или Председателю райисполкома" required>
+                    
+                    <label>Тип документа</label>
+                    <select id="doc-type" class="custom-select">
+                        <option value="ОБРАЩЕНИЕ">Обращение (Общий вопрос)</option>
+                        <option value="ЖАЛОБА">Жалоба (Нарушение прав)</option>
+                        <option value="ПРЕДЛОЖЕНИЕ">Предложение (Идея по улучшению)</option>
+                        <option value="ЗАЯВЛЕНИЕ">Заявление (Реализация прав)</option>
+                    </select>
+                </div>
+
+                <div class="section-box">
+                    <h3>2. Данные заявителя</h3>
+                    <label>ФИО (Только русские буквы, например: Иванов Иван Иванович)</label>
+                    <input type="text" id="user-name" placeholder="Иванов Иван Иванович" required>
+                    <label>Адрес проживания</label>
+                    <input type="text" id="user-address" placeholder="Ваш полный адрес" required>
+                </div>
+
+                <div class="section-box">
+                    <h3>3. Суть вопроса</h3>
+                    <label>Подробное описание ситуации</label>
+                    <textarea id="problem-desc" placeholder="Четко и по существу изложите проблему (минимум 30 символов)..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">🛡️ Сформировать документ</button>
+            </form>
+        </div>
+
+        <div id="screen-result" class="screen">
+            <button class="btn-secondary no-print" onclick="showScreen('screen-form')">← Вернуться к форме</button>
+            <div class="document-container">
+                <div id="document-preview" class="paper"></div>
+            </div>
+            <div class="action-bar no-print">
+                <button class="btn-action btn-download" onclick="saveAsPDF()">📥 Сохранить как PDF / Печать</button>
+                <button class="btn-action btn-copy" onclick="copyToClipboard()">📋 Копировать текст</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>WX Software © 2026</footer>
+
+    <script src="script.js"></script>
+</body>
+<div id="custom-alert" class="modal-alert">
+    <div class="modal-alert-content">
+        <div class="modal-alert-header">
+            <span class="modal-alert-icon">⚠️</span>
+            <h3>Ошибка валидации</h3>
+        </div>
+        <p id="modal-alert-message">Текст ошибки появится здесь</p>
+        <button class="btn-modal-close" onclick="closeModalAlert()">ОК</button>
+    </div>
+</div>
+</html>
